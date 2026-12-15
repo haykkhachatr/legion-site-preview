@@ -1,0 +1,213 @@
+/* ==========================================================================
+   LEGION — workshop section (what we manufacture: index + one page per product)
+   Loaded after style.css; reuses its tokens, header, footer, buttons, chips, HUD corners and the dark service-card look.
+   ========================================================================== */
+
+/* ───────────── header: this section has only three links, so the desktop nav stays until a narrower width ───────────── */
+body.ws .nav { display: flex; }
+body.ws .hdr-cta { display: inline-flex; }
+body.ws .burger { display: none; }
+@media (max-width: 1100px) {
+  body.ws .nav, body.ws .hdr-cta { display: none; }
+  body.ws .burger { display: block; }
+}
+body.ws .mobile-cta.hide { transform: translateY(90px); opacity: 0; pointer-events: none; }
+
+/* ───────────── breadcrumbs ───────────── */
+.ws-crumbs ol { display: flex; flex-wrap: wrap; gap: 6px 10px; font: 600 .78rem/1.3 var(--ff-h); letter-spacing: .16em; text-transform: uppercase; color: var(--silver); }
+.ws-crumbs li + li::before { content: '/'; margin-right: 10px; color: var(--y); }
+.ws-crumbs a { transition: color .25s; }
+.ws-crumbs a:hover { color: var(--y); }
+.ws-crumbs [aria-current] { color: var(--white); }
+:lang(hy) .ws-crumbs ol { letter-spacing: .04em; }
+
+/* ───────────── hero (index and product pages share it) ───────────── */
+.ws-hero { position: relative; overflow: clip; padding: calc(var(--hdr) + clamp(22px, 3vw, 44px)) 0 clamp(48px, 6vw, 88px); }
+.ws-hero > .wrap { position: relative; z-index: 1; }
+.ws-hero .ws-crumbs { margin-bottom: clamp(22px, 3.4vw, 44px); }
+.ws-hero-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: clamp(24px, 4.4vw, 72px); align-items: center; }
+.ws-copy { min-width: 0; }
+.ws-hero .eyebrow { flex-wrap: wrap; row-gap: 8px; }
+.ws-title { font-size: clamp(2.1rem, 3.9vw, 3.7rem); line-height: 1; letter-spacing: .005em; overflow-wrap: break-word; }
+.ws-title .y { color: var(--y); }
+.ws-hero .lead { margin-top: 24px; max-width: 54ch; }
+.ws-hero .cta-row { margin-top: 34px; }
+.ws-counts { margin: 28px 0 0; }
+.ws-counts li { padding: 8px 12px; font-size: .78rem; }
+.ws-illus { margin-top: 22px; max-width: 54ch; font-size: .8rem; line-height: 1.5; color: var(--silver); opacity: .8; }
+
+/* the live 3D stage: dark grid panel + HUD corners (same look as the home-page hero), still image underneath until the model is ready */
+.ws-stage { position: relative; aspect-ratio: 5 / 4; overflow: hidden; isolation: isolate; border: 1px solid var(--line-2); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  background-color: #121213;
+  background-image: radial-gradient(60% 55% at 50% 46%, rgba(255, 199, 0, .09), transparent 70%), linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+  background-size: auto, 26px 26px, 26px 26px; }
+.ws-stage::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(75% 75% at 50% 46%, transparent 58%, rgba(17, 17, 17, .7)); }
+.ws-stage.is-dragging { cursor: grabbing; }
+.ws-stage:focus-visible { outline: 2px solid var(--y); outline-offset: 3px; }
+.ws-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .9s ease; outline: none; }
+.ws-stage.is-ready canvas { opacity: 1; }
+.ws-stage .hero-fallback { display: block; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; object-fit: contain; transition: opacity .9s ease; }
+.ws-stage.is-ready .hero-fallback { opacity: 0; pointer-events: none; }
+.ws-stage .hud, .ws-stage .hud-fig, .ws-stage .hud-read, .ws-stage .stage-hint { z-index: 2; }
+.ws-stage .hud-fig { left: 30px; }
+.ws-stage .hud-read { right: 30px; }
+.ws-stage .stage-hint { left: 30px; bottom: 16px; font-size: .68rem; }
+.ws-stage.no-webgl { cursor: default; }
+.ws-stage.no-webgl .hero-fallback { opacity: 1; }
+.ws-stage.no-webgl canvas, .ws-stage.no-webgl .stage-hint, .ws-stage.no-webgl .hud-read { display: none; }
+
+/* ───────────── "how it is made": sticky 3D stage that plays the process while the steps scroll past ───────────── */
+.ws-story-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 32px; margin-bottom: clamp(22px, 3vw, 40px); }
+.ws-story-head .ws-h2 { max-width: 26ch; margin: 0; }
+.ws-story-hint { display: inline-flex; align-items: center; gap: 10px; font: 600 .72rem/1.2 var(--ff-h); letter-spacing: .2em; text-transform: uppercase; color: var(--silver); }
+.ws-story-hint .ic { width: 1.2em; transform: rotate(90deg); animation: ws-nudge 2.2s var(--ease) infinite; }
+@keyframes ws-nudge { 0%, 100% { translate: 0 -3px; } 50% { translate: 0 4px; } }
+.ws-story-grid { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, .72fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+.ws-story-pin { position: sticky; top: calc(var(--hdr) + 18px); z-index: 2; }
+.ws-stage.ws-story-stage { aspect-ratio: auto; height: clamp(380px, calc(100vh - var(--hdr) - 64px), 660px); cursor: default; touch-action: auto; }
+.ws-story-stage .hud-title { position: absolute; z-index: 2; left: 30px; right: 30px; bottom: 30px; font: 700 clamp(1.05rem, 1.7vw, 1.45rem)/1.1 var(--ff-h); letter-spacing: .02em; text-transform: uppercase; color: var(--white); text-shadow: 0 2px 18px rgba(0, 0, 0, .85); }
+.ws-story-stage .hud-fig b { color: var(--y); font-weight: 700; }
+.ws-story-stage .hud-bar { position: absolute; z-index: 2; left: 30px; right: 30px; bottom: 18px; height: 2px; background: rgba(255, 255, 255, .12); }
+.ws-story-stage .hud-bar i { display: block; height: 100%; width: 0; background: var(--y); box-shadow: 0 0 10px rgba(255, 199, 0, .7); }
+.ws-story-stage.no-webgl { display: none; }
+.ws-story.no-stage .ws-story-grid { grid-template-columns: minmax(0, 1fr); }
+.ws-story.no-stage .ws-story-hint, .ws-story.no-stage .ws-story-pin { display: none; }
+.ws-story.no-stage .ws-steps li { min-height: 0; }
+.ws-steps li { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 10px; min-height: 58vh; padding: 28px 0 28px 30px; border-left: 1px solid var(--line); transition: opacity .5s, transform .6s var(--ease), border-color .5s; }
+.ws-steps li::before { content: ''; position: absolute; left: -7px; top: 50%; width: 13px; height: 13px; margin-top: -7px; background: var(--bg); border: 1px solid var(--line-2); transform: rotate(45deg) scale(.85); transition: all .5s var(--ease); }
+.ws-steps li.on { border-left-color: rgba(255, 199, 0, .6); }
+.ws-steps li.on::before { background: var(--y); border-color: var(--y); transform: rotate(45deg) scale(1.05); box-shadow: 0 0 14px rgba(255, 199, 0, .55); }
+.ws-story.is-live .ws-steps li:not(.on) { opacity: .62; transform: translateX(-8px); }
+.ws-steps .n { font: 700 .9rem var(--ff-h); letter-spacing: .2em; color: var(--text); transition: color .4s; }
+.ws-steps li.on .n { color: var(--y); }
+.ws-steps h3 { font-size: clamp(1.45rem, 2.3vw, 2.05rem); line-height: 1.05; }
+.ws-steps p { color: var(--text); max-width: 36ch; font-size: 1.02rem; line-height: 1.6; }
+:lang(hy) .ws-steps h3 { overflow-wrap: anywhere; } :lang(hy) .ws-steps .n, :lang(hy) .ws-story-hint, :lang(hy) .ws-story-stage .hud-fig { letter-spacing: .04em; }
+
+/* ───────────── index: head strip, groups, product cards ───────────── */
+.ws-flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1px; margin-top: clamp(36px, 5vw, 64px); background: var(--line); border-block: 1px solid var(--line); }
+.ws-flow a { display: flex; flex-direction: column; gap: 8px; padding: 20px 18px 22px; background: var(--bg); transition: background .3s; position: relative; }
+.ws-flow a::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--y); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
+.ws-flow a:hover { background: #17171a; }
+.ws-flow a:hover::after { transform: scaleX(1); }
+.ws-flow b { font: 700 .78rem/1 var(--ff-h); letter-spacing: .2em; color: var(--y); }
+.ws-flow span { font: 700 1.1rem/1.18 var(--ff-h); letter-spacing: .03em; text-transform: uppercase; color: var(--white); overflow-wrap: anywhere; }
+.ws-flow small { font-size: .8rem; color: var(--silver); }
+
+.ws-group { padding-block: clamp(56px, 7vw, 104px); border-top: 1px solid var(--line); }
+.ws-group:nth-of-type(even) { background: rgba(255, 255, 255, .02); }
+.ws-grp-head { margin-bottom: clamp(30px, 4vw, 52px); max-width: 860px; }
+.ws-h2 { font-size: clamp(1.7rem, 3vw, 2.7rem); line-height: 1.02; overflow-wrap: break-word; }
+.ws-h2 .y { color: var(--y); }
+.ws-grp-head .sec-lead { margin-top: 16px; }
+
+.ws-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+/* the card is the home page's .svc-card; main.js (tilt) is not loaded here, so hover just lifts it */
+.ws-card .svc-media img { mix-blend-mode: normal; filter: none; }
+.ws-card:hover .svc-media img { filter: brightness(1.06); }
+html.js .ws-card.reveal.in { transition: border-color .4s, transform .5s var(--ease), opacity .9s var(--ease) var(--d, 0s); }
+.ws-card.reveal.in:hover { transform: translateY(-4px); }
+.ws-card .svc-body p { margin-bottom: 0; display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.ws-card .chips { margin: 18px 0 22px; }
+.ws-card .chips li { text-transform: none; letter-spacing: .03em; font-size: .74rem; }
+:lang(hy) .ws-card .svc-body h3 { font-size: 1.15rem; }
+:lang(hy) .ws-card .svc-body p, :lang(hy) .ws-feat p, :lang(hy) .ws-ex p { overflow-wrap: anywhere; }
+
+/* ───────────── product page sections ───────────── */
+.ws-sec { padding-block: clamp(48px, 6vw, 92px); border-top: 1px solid var(--line); position: relative; z-index: 1; }
+.ws-sec-grid { display: grid; grid-template-columns: minmax(0, .62fr) minmax(0, 1.38fr); gap: clamp(24px, 5vw, 84px); align-items: start; }
+.ws-sec-grid > .ws-h2, .ws-sec-grid > div:first-child { position: sticky; top: calc(var(--hdr) + 24px); }
+.ws-sec > .wrap > .ws-h2 { margin-bottom: clamp(24px, 3vw, 40px); }
+
+/* "what we make": numbered example tiles */
+.ws-examples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ws-ex { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 24px 24px 26px; background: var(--card); border: 1px solid var(--line); overflow: hidden; transition: border-color .4s, background .4s; }
+.ws-ex::after { content: ''; position: absolute; left: 0; top: 0; right: 0; height: 2px; background: var(--y); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
+.ws-ex:hover { border-color: rgba(255, 199, 0, .45); background: #19191b; }
+.ws-ex:hover::after { transform: scaleX(1); }
+.ws-ex .n { font: 700 .85rem/1 var(--ff-h); letter-spacing: .2em; color: var(--y); }
+.ws-ex h3 { font-size: 1.25rem; line-height: 1.15; overflow-wrap: break-word; }
+.ws-ex p { font-size: .96rem; line-height: 1.55; color: var(--text); }
+:lang(hy) .ws-ex h3 { font-size: 1.1rem; }
+
+/* "where it is used" and "made on": plain, readable chips (the global chip style is tiny uppercase) */
+.ws-uses, .ws-equip { margin: 0; gap: 10px; }
+.ws-uses li, .ws-equip li { padding: 12px 16px; font-family: inherit; font-weight: 500; font-size: .98rem; line-height: 1.3; letter-spacing: .01em; text-transform: none; color: var(--white); background: var(--card); transition: border-color .3s, color .3s; }
+.ws-uses li:hover, .ws-equip li:hover { border-color: rgba(255, 199, 0, .55); }
+.ws-equip li { color: var(--silver); }
+.ws-equip li::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 10px; background: var(--y); transform: rotate(45deg); vertical-align: 1px; }
+.ws-note { margin-top: 14px; font-size: .88rem; line-height: 1.5; color: var(--silver); max-width: 34ch; }
+
+/* "how it is made": numbered statements */
+.ws-feat { border-top: 1px solid var(--line); }
+.ws-feat li { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 14px; padding: 22px 0; border-bottom: 1px solid var(--line); transition: background .3s, padding .4s var(--ease); }
+.ws-feat li:hover { padding-left: 12px; background: linear-gradient(90deg, var(--y-dim), transparent 70%); }
+.ws-feat .n { font: 700 1.15rem/1.4 var(--ff-h); letter-spacing: .12em; color: var(--y); }
+.ws-feat h3 { font-size: 1.15rem; line-height: 1.2; margin-bottom: 8px; }
+.ws-feat p { font-size: 1rem; color: var(--text); line-height: 1.6; max-width: 62ch; }
+
+.ws-rel-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 14px 30px; margin-bottom: clamp(24px, 3vw, 40px); }
+.ws-rel-head .svc-cta { margin-top: 0; }
+.ws-rel-head .svc-cta::after { content: none; }
+
+.ws-pn { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-block: 0 clamp(48px, 6vw, 92px); }
+.ws-pn a { display: flex; flex-direction: column; gap: 8px; padding: 22px 24px; border: 1px solid var(--line); background: var(--card); transition: border-color .3s, background .3s; min-width: 0; }
+.ws-pn a:hover { border-color: rgba(255, 199, 0, .5); background: #19191b; }
+.ws-pn small { font: 600 .74rem/1 var(--ff-h); letter-spacing: .2em; text-transform: uppercase; color: var(--y); }
+.ws-pn b { font: 700 1.15rem/1.2 var(--ff-h); letter-spacing: .02em; color: var(--white); overflow-wrap: anywhere; }
+.ws-pn .next { text-align: right; align-items: flex-end; }
+:lang(hy) .ws-pn small { letter-spacing: .04em; }
+
+/* closing call to action */
+.ws-cta { padding-block: clamp(56px, 7vw, 100px); }
+.ws-cta-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px 60px; }
+.ws-cta-in > div:first-child { max-width: 720px; }
+.ws-cta .ws-h2 { font-size: clamp(1.9rem, 3.6vw, 3.2rem); }
+.ws-cta .cta-row { margin-top: 0; }
+
+/* ───────────── language-specific typography ───────────── */
+:lang(hy) .ws-title { font-size: clamp(1.8rem, 3.3vw, 3.1rem); line-height: 1.1; overflow-wrap: anywhere; }
+:lang(hy) .ws-h2 { font-size: clamp(1.55rem, 2.6vw, 2.3rem); line-height: 1.12; letter-spacing: 0; overflow-wrap: anywhere; }
+:lang(hy) .ws-flow span { font-size: 1rem; letter-spacing: 0; }
+:lang(ru) .ws-title { font-size: clamp(2rem, 3.6vw, 3.4rem); letter-spacing: 0; }
+:lang(ru) .ws-flow span { font-size: 1rem; }
+:lang(hy) .ws-uses li, :lang(hy) .ws-equip li { font-size: .95rem; }
+
+/* ───────────── responsive ───────────── */
+@media (max-width: 1180px) {
+  .ws-grid, .ws-examples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1040px) {
+  .ws-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .ws-stage { order: -1; }
+  .ws-sec-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .ws-sec-grid > .ws-h2, .ws-sec-grid > div:first-child { position: static; }
+  .ws-note { max-width: 60ch; }
+  .ws-story-grid { display: block; }
+  .ws-story-pin { top: calc(var(--hdr) + 8px); padding-bottom: 10px; background: linear-gradient(var(--bg) 82%, transparent); }
+  .ws-stage.ws-story-stage { height: clamp(250px, 42vh, 420px); }
+  .ws-steps li { min-height: 46vh; padding-left: 24px; }
+  .ws-steps p { max-width: 52ch; }
+}
+@media (max-width: 700px) {
+  .ws-grid, .ws-examples { grid-template-columns: minmax(0, 1fr); }
+  .ws-feat li { grid-template-columns: 44px minmax(0, 1fr); }
+  .ws-pn { grid-template-columns: 1fr; }
+  .ws-pn .next { text-align: left; align-items: flex-start; }
+  .ws-stage .hud-fig { left: 22px; } .ws-stage .hud-read { right: 22px; }
+  .ws-stage .stage-hint { left: 50%; transform: translateX(-50%); bottom: 14px; white-space: nowrap; }
+  .ws-story-stage .hud-title { left: 22px; right: 22px; bottom: 24px; font-size: 1rem; }
+  .ws-story-stage .hud-bar { left: 22px; right: 22px; bottom: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ws-card.reveal.in:hover, .ws-card:hover { transform: none; }
+  .ws-stage canvas, .ws-stage .hero-fallback { transition: none; }
+  .ws-story-hint .ic { animation: none; }
+  .ws-steps li, .ws-steps li::before { transition: none; }
+}
+@media print {
+  .hdr, .menu, .grain, .bg-lines, .mobile-cta, .ws-pn, .cta-band, .ws-stage canvas, .ws-story-pin { display: none !important; }
+  .ws-stage .hero-fallback { opacity: 1 !important; }
+  html.js .reveal { opacity: 1 !important; transform: none !important; }
+  body { background: #fff; color: #111; }
+}
