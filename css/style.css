@@ -508,7 +508,7 @@ input[type=range]:active::-webkit-slider-thumb { transform: scale(1.25); }
   .extras-rail { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(250px, 28%); overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 14px; scrollbar-width: thin; scrollbar-color: var(--y) transparent; }
   .extra { scroll-snap-align: start; }
 }
-@media (max-width: 1280px) {   /* seven nav items (incl. the separate Workshop page) need ~1280px */
+@media (max-width: 1340px) {   /* eight nav items (incl. the separate Workshop and 3D Tour pages) need ~1340px */
   .nav, .hdr-cta { display: none; }
   .burger { display: block; }
 }
@@ -681,7 +681,7 @@ html.js .split.in .w > span { transform: none; }
 :lang(hy) .hero-stats dt, :lang(hy) .counters dt, :lang(hy) .eyebrow, :lang(hy) .step-n, :lang(hy) .marquee span, :lang(hy) .hud-fig, :lang(hy) .hud-read, :lang(hy) .stage-hint { letter-spacing: .04em; }
 :lang(hy) .why-row h3, :lang(hy) .steps h3 { line-height: 1.12; }
 @media (max-width: 1040px) { :lang(hy) .hero-title { font-size: min(8.4vw, 3.6rem); } }
-@media (max-width: 1360px) { :lang(hy) .nav, :lang(hy) .hdr-cta { display: none; } :lang(hy) .burger { display: block; } }
+@media (max-width: 1460px) { :lang(hy) .nav, :lang(hy) .hdr-cta { display: none; } :lang(hy) .burger { display: block; } }
 @media (max-width: 1260px) { :lang(ru) .nav, :lang(ru) .hdr-cta { display: none; } :lang(ru) .burger { display: block; } }
 
 /* ---------- robustness for long words (Cyrillic compounds, Armenian) ---------- */
